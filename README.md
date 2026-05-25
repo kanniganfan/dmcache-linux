@@ -118,3 +118,8 @@ With `writeback` mode:
 ## License
 
 MIT
+
+## Contributors
+
+- **kanniganfan** — idea, testing, hardware
+- **Hermes Agent** — code, automation, documentation
