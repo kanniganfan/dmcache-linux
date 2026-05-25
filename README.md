@@ -1,40 +1,40 @@
-# dmcache-linux 🚀
+# dmcache-linux
 
-> **Turn your slow mechanical HDD into an SSD-fast drive using Linux's built-in dm-cache.**
+> Turn your slow mechanical HDD into an SSD-fast drive using Linux's built-in dm-cache.
 
 Use spare SSD/NVMe space as a cache layer for your HDD. Games load faster, files open instantly, and your data stays safe.
 
 ## How It Works
 
 ```
-┌────────────────────┐    ┌─────────────────────┐
-│  Slow HDD (3.6TB)  │    │  Fast NVMe (64G)    │
-│  TOSHIBA MQ04UBB   │◄───┤  as cache           │
-│  92 IOPS (4K rand) │    │  214,000 IOPS        │
-│  114 MB/s (seq)    │    │  1,900 MB/s          │
-└────────┬───────────┘    └─────────────────────┘
-         │
-         ▼
++--------------------+    +---------------------+
+|  Slow HDD (3.6TB)  |    |  Fast NVMe (64G)    |
+|  TOSHIBA MQ04UBB   |<---+  as cache           |
+|  92 IOPS (4K rand) |    |  214,000 IOPS        |
+|  114 MB/s (seq)    |    |  1,900 MB/s          |
++----------+---------+    +---------------------+
+           |
+           v
   /dev/mapper/dmcache-xxxxx
-         │
-         ▼
+           |
+           v
   Mount point (e.g., /media/storage)
 ```
 
 - **~2300x** 4K random read improvement on cache hit
 - Uses Linux kernel's built-in `dm-cache` (device mapper)
-- No formatting required — works with existing NTFS/ext4 data
+- No formatting required -- works with existing NTFS/ext4 data
 
 ## Features
 
 | Feature | Details |
 |---------|---------|
-| ⚡ **Hot-plug** | udev auto-detects: plug in → cache activates, unplug → cleans up |
-| 🚀 **Boot auto-start** | systemd service sets up cache at boot |
-| 🔒 **Safe mode** | `writethrough` — every write goes to both HDD + SSD, zero data risk |
-| 🔧 **Writeback mode** | Optional faster writes (use with backups) |
-| 💾 **Persistent cache** | Cache survives reboots (stored on your SSD/NVMe filesystem) |
-| 🧩 **No data migration** | Original HDD partition is untouched — remove cache anytime |
+| **Hot-plug** | udev auto-detects: plug in -> cache activates, unplug -> cleans up |
+| **Boot auto-start** | systemd service sets up cache at boot |
+| **Safe mode** | `writethrough` -- every write goes to both HDD + SSD, zero data risk |
+| **Writeback mode** | Optional faster writes (use with backups) |
+| **Persistent cache** | Cache survives reboots (stored on your SSD/NVMe filesystem) |
+| **No data migration** | Original HDD partition is untouched -- remove cache anytime |
 
 ## Quick Start
 
@@ -106,14 +106,14 @@ Numbers above are for data already in cache (hot cache). Cold data reads at HDD 
 
 dm-cache with `writethrough` mode:
 - Every write is confirmed only after it reaches BOTH the SSD cache AND the HDD
-- If power fails, zero data loss — all writes are safely on the HDD
+- If power fails, zero data loss -- all writes are safely on the HDD
 - Remove cache anytime: `sudo dmcache-detach.sh`
 - Original HDD partition is NEVER modified (no superblock, no formatting)
 
 With `writeback` mode:
 - Writes go to SSD first, flushed to HDD later
 - Faster writes, but power loss before flush = lost data
-- ⚠️ **Only use with UPS + backups**
+- **Only use with UPS + backups**
 
 ## License
 
@@ -121,5 +121,5 @@ MIT
 
 ## Contributors
 
-- **kanniganfan** — idea, testing, hardware
-- **Hermes Agent** — code, automation, documentation
+- **kanniganfan** -- idea, testing, hardware
+- **Hermes Agent** ([NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)) -- code, automation, documentation
