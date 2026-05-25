@@ -1,0 +1,15 @@
+# 99-dmcache.rules — udev rules for dmcache-linux
+# Auto-creates dm-cache mapping on disk insert, tears down on removal
+# Part of dmcache-linux project
+#
+# Usage: Replace TARGET_PARTUUID with your disk's PARTUUID (from blkid)
+#        Or use the install.sh script to configure automatically
+
+# Prevent udisks from auto-mounting the raw partition
+ACTION=="add|change", SUBSYSTEM=="block", ENV{ID_PART_ENTRY_UUID}=="TARGET_PARTUUID", ENV{UDISKS_IGNORE}="1"
+
+# Insert: create dm-cache mapping and mount
+ACTION=="add", SUBSYSTEM=="block", ENV{ID_PART_ENTRY_UUID}=="TARGET_PARTUUID", RUN+="/usr/local/sbin/dmcache-attach.sh $env{DEVNAME}"
+
+# Removal: tear down cache safely
+ACTION=="remove", SUBSYSTEM=="block", ENV{ID_PART_ENTRY_UUID}=="TARGET_PARTUUID", RUN+="/usr/local/sbin/dmcache-detach.sh $env{DEVNAME}"

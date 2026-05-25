@@ -1,0 +1,31 @@
+PROJECT_DIR="/media/kanni/C9312FA0546FF036/dmcache-linux"
+
+cat > "$PROJECT_DIR/config/dmcache.conf.example" << 'CONFIG'
+# dmcache-linux configuration
+# Copy to /etc/dmcache.conf and edit
+
+# Target partition identifier (PARTUUID from blkid)
+TARGET_PARTUUID="c82e3841-6913-43c0-b57c-608e0e5a4cfd"
+
+# Cache size on fast storage (in GB)
+CACHE_SIZE_GB=64
+
+# Metadata size (in MB, default 256 is sufficient for up to 256GB cache)
+META_SIZE_MB=256
+
+# Cache mode: writethrough | writeback
+CACHE_MODE="writethrough"
+
+# Cache file location (must be on fast SSD/NVMe)
+CACHE_DIR="/var/cache/dmcache"
+
+# Mount options for the cached device
+MOUNT_OPTS="uid=1000,gid=1000,umask=000,noatime,big_writes"
+
+# Filesystem type (ntfs-3g, ext4, etc.)
+FS_TYPE="ntfs-3g"
+
+# Mount point
+MOUNT_POINT="/media/storage"
+CONFIG
+echo "配置文件已创建"

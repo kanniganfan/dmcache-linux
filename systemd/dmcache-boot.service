@@ -1,0 +1,14 @@
+[Unit]
+Description=dmcache-linux — Boot-time HDD cache setup
+Documentation=https://github.com/kanni/dmcache-linux
+After=local-fs.target
+Wants=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/dmcache-boot.sh
+RemainAfterExit=yes
+StandardOutput=journal
+
+[Install]
+WantedBy=multi-user.target
